@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسالة إلى الأحفاد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --teal:#0F766E; --pink:#9D174D; --blue:#1E3A8A; --yellow:#A16207; --cream:#FFFDF7; --dark:#0F172A; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+    body { margin: 0; font-family: 'Cairo', Arial, sans-serif; direction: rtl; background: linear-gradient(180deg,#0F766E 0%,#1E3A8A 48%,#9D174D 100%); color: #fff; }
+    .app { max-width: 560px; margin: 0 auto; min-height: 100vh; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .glass { border-radius: 30px; background: rgba(255,255,255,.12); backdrop-filter: blur(10px); box-shadow: 0 16px 40px rgba(0,0,0,.18); padding: 18px; }
+    .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(255,255,255,.15); padding: 8px 14px; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    h1 { margin: 0; font-size: 2.2rem; line-height: 1.2; }
+    .header-text { margin-top: 10px; font-size: 18px; line-height: 1.9; color: rgba(255,255,255,.94); }
+    .hero-icon { border-radius: 24px; background: rgba(255,255,255,.15); padding: 10px 14px; font-size: 3rem; box-shadow: 0 8px 18px rgba(0,0,0,.14); flex-shrink: 0; }
+    .support-card { border-radius: 22px; background: rgba(255,255,255,.10); padding: 14px; font-size: 17px; line-height: 1.85; color: #fff; margin-bottom: 10px; }
+    .support-card .title { font-weight: 700; font-size: 19px; }
+    .main-panel { border-radius: 30px; background: var(--cream); color: var(--dark); box-shadow: 0 18px 36px rgba(0,0,0,.18); padding: 18px; }
+    .mode-grid, .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .btn { border: none; border-radius: 26px; padding: 18px 16px; font-size: 20px; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 0 10px 22px rgba(0,0,0,.14); font-family: 'Cairo', Arial, sans-serif; }
+    .btn:active { transform: scale(.98); }
+    .card { border-radius: 24px; background: #fff; padding: 18px; box-shadow: 0 4px 12px rgba(0,0,0,.05); margin-bottom: 16px; }
+    .soft-card { border-radius: 24px; background: #f8fafc; padding: 18px; margin-bottom: 16px; }
+    .label { display: block; font-size: 17px; font-weight: 700; color: #475569; margin-bottom: 10px; }
+    .prompt-btn { width: 100%; border: 1px solid #E2E8F0; border-radius: 18px; padding: 16px; font-size: 16px; font-weight: 700; background: #fff; color: var(--dark); text-align: right; cursor: pointer; margin-bottom: 8px; font-family: 'Cairo', Arial, sans-serif; }
+    .prompt-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    select, input, textarea { width: 100%; border-radius: 22px; border: 1px solid #cbd5e1; padding: 18px; font-size: 20px; color: #1f2937; outline: none; font-family: 'Cairo', Arial, sans-serif; background: #fff; }
+    textarea { min-height: 260px; line-height: 2; resize: vertical; }
+    .helper, .body-text, .preview-text { font-size: 17px; line-height: 1.9; color: #475569; }
+    .dashed { border-radius: 24px; border: 2px dashed var(--yellow); background: #fffaf0; padding: 18px; margin-bottom: 16px; }
+    .dashed-title { font-size: 19px; font-weight: 700; color: var(--pink); }
+    .preview-banner { border-radius: 28px; padding: 20px; color: #fff; box-shadow: 0 16px 28px rgba(0,0,0,.16); background: linear-gradient(135deg, var(--teal), var(--blue)); }
+    .preview-row { display: flex; align-items: center; gap: 12px; }
+    .preview-icon { border-radius: 18px; background: rgba(255,255,255,.15); padding: 12px; font-size: 34px; line-height: 1; }
+    .preview-small { font-size: 15px; color: rgba(255,255,255,.82); }
+    .preview-big { font-size: 2rem; font-weight: 700; margin-top: 4px; }
+    .letter-box { margin-top: 16px; border-radius: 24px; background: #fff; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,.05); }
+    .letter-content { font-size: 21px; line-height: 2.1; color: #1f2937; white-space: pre-wrap; }
+    .section-title { font-size: 21px; font-weight: 700; color: var(--blue); margin-bottom: 8px; }
+    .list { margin: 0; padding-right: 22px; }
+    .list li { font-size: 18px; line-height: 1.95; color: #475569; margin-bottom: 6px; }
+    .footer { border-radius: 28px; background: rgba(255,255,255,.12); backdrop-filter: blur(10px); padding: 18px; text-align: center; font-size: 17px; line-height: 1.9; color: rgba(255,255,255,.94); }
+    @media (max-width:480px) { .app { padding:12px; } h1 { font-size:1.9rem; } .mode-grid, .actions { grid-template-columns:1fr; } .btn { font-size:18px; } textarea { min-height:240px; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass">
+      <div class="header-top">
+        <div>
+          <div class="badge">💌 للأجداد | طوارئ مستمرة</div>
+          <h1>رسالة إلى الأحفاد</h1>
+          <div class="header-text">مكان للكتابة إلى الأحفاد من قلب مليء بالحب والشوق والاهتمام والأمل — بالكتابة الحرة أو الموجّهة. حتى بضعة أسطر بسيطة يمكنها أن تصبح مرساةً عائلية.</div>
+        </div>
+        <div class="hero-icon">💌</div>
+      </div>
+    </header>
+
+    <section class="glass" id="supportCards"></section>
+    <main class="main-panel" id="mainPanel"></main>
+    <footer class="footer">أحياناً رسالة قصيرة هي طريقة لتقول: أنا معكم، أفكر بكم، وأنتم في قلبي — حتى من بعيد.</footer>
+  </div>
+
+<script>
+const prompts = [
+  "ما الذي تريدون أن يشعر به الأحفاد منكم في هذه الأيام تحديداً؟",
+  "ما الذكرى العائلية المُعزِّزة التي تريدون تذكيرهم بها؟",
+  "ماذا تعلمتم في الحياة عن فترات الخوف وعدم اليقين والاشتياق؟",
+  "أي قوة ترون في أحفادكم الآن تحديداً؟",
+  "لو كنتم سترسلون إليهم جملة واحدة للقلب، ما هي؟",
+  "ما الذي يساعدكم على الإمساك بالأمل حتى وسط القلق والبُعد؟"
+];
+
+const supportCards = [
+  {icon:"💔", title:"الوحدة والشوق", text:"أحياناً يكون البيت هادئاً والعائلة بعيدة والقلب مليء بالشوق. الكتابة يمكن أن تكون طريقة للشعور بالقرب حتى من بعيد."},
+  {icon:"🫶", title:"القلق على الأولاد والأحفاد", text:"عند القلق المستمر، الكلمات تساعد على ترتيب القلب ونقل الحب والمرساة والأمل للجيل القادم."},
+  {icon:"🩺", title:"التعب أو المرض أو صعوبة جسدية", text:"حتى حين لا يكون ثمة طاقة كبيرة، يمكن كتابة بضعة أسطر بسيطة. لا تحتاج رسالة مثالية لتصل إلى القلب."},
+  {icon:"🌫️", title:"طوارئ مستمرة", text:"في خضم فترة طويلة من التوتر وعدم اليقين، رسالة يمكنها أن تذكّر إياكم وإياهم بمن أنتم كعائلة."}
+];
+
+const openingOptions = [
+  "أحفادي الأعزاء،",
+  "يا أحبتي،",
+  "إلى أحفادي الأعزاء،",
+  "يا أحبتي، أفكر بكم كثيراً،",
+];
+
+const closingOptions = [
+  "بحبٍ كبير،",
+  "أعانقكم من بعيد،",
+  "بقلبٍ مليء بالحب والأمل،",
+  "لكم دائماً،",
+];
+
+let mode = "guided", selectedPrompt = 0;
+let opening = openingOptions[0], body = "", closing = closingOptions[0], name = "", showPreview = false;
+
+const supportCardsEl = document.getElementById("supportCards");
+const mainPanel = document.getElementById("mainPanel");
+
+supportCardsEl.innerHTML = `
+  <div class="section-title" style="color:white;margin-bottom:10px">ماذا يمكن للرسالة أن تحمل؟</div>
+  ${supportCards.map(card => `
+    <div class="support-card">
+      <div class="title">${card.icon} ${card.title}</div>
+      <div>${card.text}</div>
+    </div>
+  `).join("")}
+`;
+
+function escapeHtml(str) {
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function saveStateFromInputs() {
+  const o = document.getElementById("openingSelect");
+  const b = document.getElementById("bodyArea");
+  const c = document.getElementById("closingSelect");
+  const n = document.getElementById("nameInput");
+  if(o) opening = o.value;
+  if(b) body = b.value;
+  if(c) closing = c.value;
+  if(n) name = n.value;
+}
+
+function resetAll() {
+  mode = "guided"; selectedPrompt = 0;
+  opening = openingOptions[0]; body = ""; closing = closingOptions[0]; name = ""; showPreview = false;
+  render();
+}
+
+function setMode(newMode) { saveStateFromInputs(); mode = newMode; render(); }
+function setPrompt(i) { saveStateFromInputs(); selectedPrompt = i; render(); }
+function goPreview() { saveStateFromInputs(); showPreview = true; render(); }
+function backToEdit() { showPreview = false; render(); }
+
+function openSaveView() {
+  saveStateFromInputs();
+  const text = opening + "\n\n" + (body || "") + "\n\n" + closing + (name ? "\n" + name : "");
+  const safeHtml = escapeHtml(text);
+  const dataUrl = "data:text/plain;charset=utf-8," + encodeURIComponent(text);
+  const popup = window.open("", "_blank");
+  if (popup) {
+    popup.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>حفظ الرسالة</title>
+<style>
+body{margin:0;background:#f8fafc;color:#1f2937;font-family:'Cairo',Arial,sans-serif;padding:24px;line-height:2;text-align:right;direction:rtl}
+.wrap{max-width:700px;margin:0 auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+h1{margin-top:0;font-size:28px;color:#1E3A8A}
+.letter{font-size:21px;white-space:pre-wrap;line-height:2.1}
+.helper{margin-top:20px;font-size:17px;color:#475569}
+.download{display:inline-block;margin-top:18px;background:#0F766E;color:#fff;text-decoration:none;padding:14px 20px;border-radius:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>رسالتكم إلى الأحفاد</h1>
+<div class="letter">${safeHtml}</div>
+<div class="helper">على الهاتف: يمكن الضغط باستمرار وحفظ أو مشاركة. على الكمبيوتر: يمكن استخدام زر التنزيل أدناه.</div>
+<a class="download" href="${dataUrl}" download="letter-to-grandchildren.txt">تنزيل الرسالة</a>
+</div>
+</body>
+</html>`);
+    popup.document.close();
+  } else { window.location.href = dataUrl; }
+}
+
+function renderEditor() {
+  const helper = mode === "guided"
+    ? "يمكنك كتابة ذكرى، نصيحة، تمنيات، رسالة حب، أو جملة صغيرة من الأمل."
+    : "يمكنك الكتابة بحرية، كما يطلب القلب الآن.";
+
+  mainPanel.innerHTML = `
+    <div class="mode-grid" style="margin-bottom:16px">
+      <button class="btn" style="background:${mode === "guided" ? "var(--pink)" : "var(--blue)"}" onclick="setMode('guided')">📘 كتابة موجّهة</button>
+      <button class="btn" style="background:${mode === "free" ? "var(--pink)" : "var(--blue)"}" onclick="setMode('free')">✍️ كتابة حرة</button>
+    </div>
+
+    ${mode === "guided" ? `
+      <div class="soft-card">
+        <div class="section-title" style="color:var(--pink)">✨ فكرة للبداية</div>
+        ${prompts.map((prompt, i) => `
+          <button class="prompt-btn ${selectedPrompt === i ? "active" : ""}" onclick="setPrompt(${i})">${prompt}</button>
+        `).join("")}
+      </div>
+    ` : ""}
+
+    <div class="card">
+      <label class="label">المقدمة</label>
+      <select id="openingSelect">
+        ${openingOptions.map(item => `<option value="${item}" ${opening === item ? "selected" : ""}>${item}</option>`).join("")}
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="label">${mode === "guided" ? "اكتب وفق السؤال الذي اخترته" : "اكتب بحرية من القلب"}</div>
+      ${mode === "guided" ? `<div class="soft-card" style="margin-bottom:12px"><div class="body-text"><strong>سؤال توجيهي:</strong> ${prompts[selectedPrompt]}</div></div>` : ""}
+      <div class="helper" style="margin-bottom:10px">${helper}</div>
+      <textarea id="bodyArea" placeholder="اكتب رسالتك هنا...">${body}</textarea>
+    </div>
+
+    <div class="card">
+      <label class="label">الخاتمة</label>
+      <select id="closingSelect">
+        ${closingOptions.map(item => `<option value="${item}" ${closing === item ? "selected" : ""}>${item}</option>`).join("")}
+      </select>
+    </div>
+
+    <div class="card">
+      <label class="label">الاسم / التوقيع</label>
+      <input id="nameInput" placeholder="مثال: جدتي مريم / جدي يوسف" value="${name.replace(/"/g, "&quot;")}" />
+    </div>
+
+    <div class="dashed">
+      <div class="dashed-title">مهم أن تتذكر</div>
+      <div class="helper" style="margin-top:10px">لا تحتاج الكتابة أن تكون جميلة أو طويلة أو مثالية. يمكنك كتابة بضعة أسطر قصيرة من الحب والذكرى والتمني أو التشجيع.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" style="background:var(--pink)" onclick="goPreview()">معاينة</button>
+      <button class="btn" style="background:var(--teal)" onclick="resetAll()">إعادة تعيين</button>
+    </div>
+  `;
+}
+
+function renderPreview() {
+  mainPanel.innerHTML = `
+    <div class="preview-banner">
+      <div class="preview-row">
+        <div class="preview-icon">💛</div>
+        <div>
+          <div class="preview-small">معاينة الرسالة</div>
+          <div class="preview-big">كلمات تحمل الرابطة</div>
+        </div>
+      </div>
+      <div class="preview-text" style="margin-top:12px;color:rgba(255,255,255,.95)">حتى لو كانت العائلة بعيدة، كلماتكم يمكنها نقل الدفء والذكريات والحب والأمان إلى الجيل القادم.</div>
+    </div>
+
+    <div class="letter-box">
+      <div class="letter-content">${escapeHtml(opening)}
+
+${escapeHtml(body || "هنا ستظهر الرسالة التي ستكتبها.")}
+
+${escapeHtml(closing)}${name ? "\n" + escapeHtml(name) : ""}</div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">❤️ ماذا يمكنك فعله بالرسالة؟</div>
+      <ul class="list">
+        <li>إرسالها للأحفاد كرسالة أو صورة أو تسجيل صوتي.</li>
+        <li>قراءتها عبر الهاتف أو مكالمة مرئية.</li>
+        <li>حفظها لنفسك — حتى عملية الكتابة ذاتها هي فعل مُعزِّز.</li>
+      </ul>
+    </div>
+
+    <div class="soft-card">
+      <div class="section-title" style="color:var(--pink)">☎️ وإذا كان الأمر صعباً جداً؟</div>
+      <div class="body-text">إذا كانت الوحدة أو الشوق أو القلق أو الخوف يطغى بشدة — لا داعي لحمل كل شيء وحدك. يمكن مشاركة أحد أفراد العائلة أو الجيران أو الأصدقاء أو الطبيب أو المجتمع أو متخصص.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" style="background:var(--blue)" onclick="backToEdit()">العودة للتحرير</button>
+      <button class="btn" style="background:var(--teal)" onclick="openSaveView()">حفظ / تنزيل للهاتف</button>
+    </div>
+  `;
+}
+
+function render() {
+  if (showPreview) renderPreview();
+  else renderEditor();
+}
+
+window.setMode = setMode;
+window.setPrompt = setPrompt;
+window.goPreview = goPreview;
+window.backToEdit = backToEdit;
+window.resetAll = resetAll;
+window.openSaveView = openSaveView;
+
+render();
+</script>
+</body>
+</html>
